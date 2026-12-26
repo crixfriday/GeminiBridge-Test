@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="Focus Board — a clean, minimalist task manager.">
+  <title>Focus Board</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+            <path d="M8.5 12.5l2.5 2.5 4.8-5.5"></path>
+          </svg>
+        </span>
+        <div>
+          <h1 class="app-title">Focus Board</h1>
+          <p class="app-subtitle">Clear your mind, one task at a time.</p>
+        </div>
+      </div>
+    </header>
+    <main class="board-card" aria-label="Task manager">
+      <section class="composer-section" aria-label="Add a new task">
+        <form id="task-form" class="task-form" novalidate>
+          <label for="task-input" class="sr-only">New task</label>
+          <div class="input-group" id="input-group">
+            <input type="text" id="task-input" class="task-input" name="task" placeholder="What needs your focus?" autocomplete="off" maxlength="160" aria-describedby="input-feedback">
+            <button type="submit" class="add-btn">
+              <svg class="btn-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12M4 10h12"></path></svg>
+              <span>Add</span>
+            </button>
+          </div>
+          <p id="input-feedback" class="input-feedback" role="alert" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="controls-section" aria-label="Task filters and counts">
+        <div class="filter-bar" role="group" aria-label="Filter tasks">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true"><span>All</span><span class="count-badge" id="count-all">0</span></button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false"><span>Active</span><span class="count-badge" id="count-active">0</span></button>
+          <button type="button" class="filter-btn" data-filter="completed" aria-pressed="false"><span>Completed</span><span class="count-badge" id="count-completed">0</span></button>
+        </div>
+      </section>
+      <section class="list-section" aria-label="Task list">
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+        <div id="empty-state" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="7" width="30" height="34" rx="6"></rect><path d="M17 17h14"></path><path d="M17 24h10"></path><path d="M17 31l2.5 2.5L24 29"></path></svg>
+          </div>
+          <h2 id="empty-title" class="empty-title">Your board is clear</h2>
+          <p id="empty-description" class="empty-description">Add a task above to start focusing on what matters.</p>
+        </div>
+      </section>
+      <footer class="board-footer">
+        <p id="footer-summary" class="footer-summary">0 active tasks</p>
+        <button type="button" id="clear-completed-btn" class="clear-btn" disabled>Clear completed</button>
+      </footer>
+    </main>
+  </div>
+  <div id="sr-status" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
